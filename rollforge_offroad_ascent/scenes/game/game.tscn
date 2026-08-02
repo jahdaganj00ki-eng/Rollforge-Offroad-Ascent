@@ -1,0 +1,25 @@
+[gd_scene load_steps=7 format=3 uid="uid://game_scene"]
+
+[ext_resource type="Script" path="res://scripts/game/game_manager.gd" id="1_game_manager"]
+[ext_resource type="PackedScene" uid="uid://vehicle" path="res://scenes/vehicle/vehicle.tscn" id="2_vehicle"]
+[ext_resource type="Script" path="res://scripts/camera/camera_controller.gd" id="3_camera"]
+[ext_resource type="PackedScene" uid="uid://game_ui" path="res://scenes/ui/game_ui.tscn" id="4_game_ui"]
+[ext_resource type="PackedScene" uid="uid://terrain_chunk" path="res://scenes/terrain/terrain_chunk.tscn" id="5_terrain_chunk"]
+[ext_resource type="PackedScene" uid="uid://checkpoint_scene" path="res://scenes/checkpoint/checkpoint.tscn" id="6_checkpoint"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game_manager")
+
+[node name="TerrainGenerator" type="Node2D" parent="."]
+script = load("res://scripts/terrain/terrain_generator.gd")
+chunk_scene = ExtResource("5_terrain_chunk")
+checkpoint_scene = ExtResource("6_checkpoint")
+
+[node name="Vehicle" parent="." instance=ExtResource("2_vehicle")]
+position = Vector2(100, 300)
+
+[node name="CameraController" type="Camera2D" parent="."]
+script = ExtResource("3_camera")
+target = NodePath("../Vehicle")
+
+[node name="GameUI" parent="." instance=ExtResource("4_game_ui")]

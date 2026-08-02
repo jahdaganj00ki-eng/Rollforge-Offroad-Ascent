@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://game_ui"]
+
+[ext_resource type="Script" path="res://scripts/ui/game_ui.gd" id="1_game_ui_script"]
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1_game_ui_script")

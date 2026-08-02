@@ -1,0 +1,19 @@
+# Godot exports
+export_presets.cfg
+
+# Godot editor
+.import/
+
+# Imported assets
+assets/**/*.import
+
+# OS generated files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.idea/
+.vscode/settings.json
+*.code-workspace

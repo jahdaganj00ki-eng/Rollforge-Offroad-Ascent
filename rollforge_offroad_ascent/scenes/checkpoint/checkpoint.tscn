@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://checkpoint_scene"]
+
+[ext_resource type="Script" path="res://scripts/checkpoint/checkpoint_area.gd" id="1_checkpoint_script"]
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("checkpoint_shape")
+position = Vector2(0, -100)
+
+[sub_resource type="RectangleShape2D" id="checkpoint_shape"]
+size = Vector2(30, 200)
+
+[node name="FlagSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -120)
+modulate = Color(0.8, 0.8, 0.3)
+scale = Vector2(0.5, 0.5)
+
+[node name="RespawnPosition" type="Marker2D" parent="."]
+position = Vector2(0, 30)

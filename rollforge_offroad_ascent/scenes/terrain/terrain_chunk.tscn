@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://terrain_chunk"]
+
+[ext_resource type="Script" path="res://scripts/terrain/terrain_chunk.gd" id="1_chunk_script"]
+
+[node name="TerrainChunk" type="StaticBody2D"]
+collision_layer = 1
+script = ExtResource("1_chunk_script")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.35, 0.25, 0.15, 1.0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(400, 500)
+rect = Rect2(-400, -600, 800, 600)
